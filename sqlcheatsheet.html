@@ -104,7 +104,7 @@
             >SELECT columns FROM table1 RIGHT JOIN table2 ON table1.column =
             table2.column;</code
           >
-          <p><strong>Full Join:</strong></p>
+          <p><strong>Full Join (not supported by MySQL):</strong></p>
           <code
             >SELECT columns FROM table1 FULL JOIN table2 ON table1.column =
             table2.column;</code
@@ -145,12 +145,12 @@
       <div class="section">
         <h2 class="section-title">Subqueries</h2>
         <div class="code-block">
-          <p><strong>Subquery in SELECT:</strong></p>
+          <p><strong>Subquery with IN:</strong></p>
           <code
             >SELECT column_name FROM table_name WHERE column_name IN (SELECT
             column_name FROM another_table);</code
           >
-          <p><strong>Subquery in WHERE:</strong></p>
+          <p><strong>Subquery returning one value:</strong></p>
           <code
             >SELECT column_name FROM table_name WHERE column_name = (SELECT
             column_name FROM another_table LIMIT 1);</code

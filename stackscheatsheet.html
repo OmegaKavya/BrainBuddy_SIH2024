@@ -126,29 +126,29 @@
             class LinkedListStack {<br />
             &nbsp;&nbsp;constructor() {<br />
             &nbsp;&nbsp;&nbsp;&nbsp;this.top = null;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;this.size = 0;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;this.count = 0;<br />
             &nbsp;&nbsp;}<br />
             &nbsp;&nbsp;push(value) {<br />
             &nbsp;&nbsp;&nbsp;&nbsp;const node = new Node(value);<br />
             &nbsp;&nbsp;&nbsp;&nbsp;node.next = this.top;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;this.top = node;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;this.size++;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;this.count++;<br />
             &nbsp;&nbsp;}<br />
             &nbsp;&nbsp;pop() {<br />
             &nbsp;&nbsp;&nbsp;&nbsp;if (this.top === null) return null;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;const value = this.top.value;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;this.top = this.top.next;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;this.size--;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;this.count--;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;return value;<br />
             &nbsp;&nbsp;}<br />
             &nbsp;&nbsp;peek() {<br />
             &nbsp;&nbsp;&nbsp;&nbsp;return this.top ? this.top.value : null;<br />
             &nbsp;&nbsp;}<br />
             &nbsp;&nbsp;isEmpty() {<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;return this.size === 0;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;return this.count === 0;<br />
             &nbsp;&nbsp;}<br />
             &nbsp;&nbsp;size() {<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;return this.size;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;return this.count;<br />
             &nbsp;&nbsp;}<br />
             }<br />
           </code>
