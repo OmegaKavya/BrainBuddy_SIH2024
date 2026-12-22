@@ -63,18 +63,17 @@
         <ul class="list-disc pl-5">
           <li><a href="GameD.html" class="text-purple-800 hover:underline">Tower of Hanoi game</a></li>
           <li><a href="stackscheatsheet.html" class="text-purple-800 hover:underline">Stack Basics (Quick Overview)</a></li>
-          <li><a href="#" class="text-purple-800 hover:underline" onclick="showEditor()">Generate Stack Code</a></li>
+          <li><a href="#" class="text-purple-800 hover:underline" onclick="showEditor(); return false;">Open the scratch pad</a></li>
           <li><a href="quizSt.html" class="text-purple-800 hover:underline">Take Quiz</a></li> <!-- Modified reference -->
         </ul>
       </div>
 
       <!-- Text Editor and Buttons -->
       <div id="editor-container" class="text-editor-container">
-        <h3 class="text-xl font-bold mb-4">Generate Stack Code</h3>
+        <h3 class="text-xl font-bold mb-4">Scratch pad (nothing here runs the code)</h3>
         <textarea id="query-editor" name="query-editor" class="w-full border rounded-lg p-2"></textarea>
         <div class="flex justify-center gap-4 mt-4">
-          <button id="generate-query" class="bg-purple-800 text-white py-2 px-4 rounded hover:bg-purple-700">Generate Code</button>
-          <button id="launch-editor" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500">Launch Stack Editor</button>
+          <button id="launch-editor" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500">Open the stack visualiser</button>
         </div>
       </div>
 
@@ -142,14 +141,8 @@
     // Show the text editor when the "Generate Code" button is clicked
     function showEditor() {
       document.getElementById('editor-container').style.display = 'block';
+      editor.refresh();
     }
-
-    // Generate Query Button Event
-    document.getElementById('generate-query').addEventListener('click', function() {
-      const userQuery = editor.getValue();
-      console.log('Generated Query:', userQuery);
-      // Add your query generation logic here
-    });
 
     // Launch SQL Editor Button Event
     document.getElementById('launch-editor').addEventListener('click', function() {

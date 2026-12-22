@@ -106,12 +106,9 @@
             background-color: #0033cc;
         }
 
-        .forgot-password {
-            margin-top: 10px;
-            font-size: 14px;
-            color: #1F51FF;
-            cursor: pointer;
-        }
+        .login-error { margin-top: 10px; font-size: 14px; color: #b00020; }
+
+        .demo-note { margin-top: 12px; font-size: 13px; color: #222; text-align: center; }
 
         .signup-link {
             margin-top: 10px;
@@ -192,12 +189,12 @@
                 <input type="password" id="password" name="password" placeholder="Password" required>
                 
                 <button type="submit">Login</button>
-                <p class="forgot-password">Forgot password?</p>
                 <p class="signup-link"><a href="signup.html">Don't have an account? Sign up</a></p>
                 <p class="guest-line">
                     <a href="fields.html" class="guest-link">Skip the login and explore the demo</a>
                 </p>
-                <!-- <p id="error" class="text-red-500 mt-4 hidden">Invalid credentials. Please try again.</p> -->
+                <p id="error" class="login-error" role="alert" hidden>No match. Sign up first in this browser, or skip the login.</p>
+                <p class="demo-note">Demo login: the account is kept only in this browser. Do not use a real password.</p>
             </form>
 
             <div class="info-box">
@@ -238,7 +235,7 @@
                 window.location.href = 'fields.html';
             } else {
                 // Show error message
-                document.getElementById('error').classList.remove('hidden');
+                document.getElementById('error').hidden = false;
             }
         });
     </script>

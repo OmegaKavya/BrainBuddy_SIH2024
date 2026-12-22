@@ -116,9 +116,11 @@
     <script>
         let timer = 300; // 5 minutes in seconds
 
+        let interval;
+
         function startTimer() {
             const timerElement = document.getElementById('timer');
-            const interval = setInterval(() => {
+            interval = setInterval(() => {
                 const minutes = Math.floor(timer / 60);
                 const seconds = timer % 60;
                 timerElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
@@ -126,16 +128,18 @@
 
                 if (timer < 0) {
                     clearInterval(interval);
-                    submitQuiz(); // Automatically submit quiz when time is up
+                    submitQuiz(true); // No confirmation once time is up
                     setTimeout(() => window.location.href = 'IndexP.html', 1000); // Redirect after 1 second
                 }
             }, 1000);
         }
 
-        function submitQuiz() {
-            const userConfirmed = confirm("Are you sure you want to submit the quiz?");
+        function submitQuiz(timeUp) {
+            const userConfirmed =
+              timeUp || confirm("Are you sure you want to submit the quiz?");
 
             if (userConfirmed) {
+                clearInterval(interval);
                 const correctAnswers = {
                     q1: "def",
                     q2: "[]",

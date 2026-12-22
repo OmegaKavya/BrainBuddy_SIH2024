@@ -42,41 +42,9 @@
         </div>
 
 
-        <!-- Level 1: C Programming Basics -->
-        <div id="level1" class="hidden bg-white p-4 rounded shadow-md mb-6">
-          <h3 class="text-xl font-bold mb-2">Level 1: C Programming Basics</h3>
-          <p class="mb-4">
-            Start with any of these:
-          </p>
-          <ul class="list-disc pl-5">
-            <li>
-              <a
-                href="#"
-                class="text-purple-800 hover:underline"
-                onclick="playGame1()"
-                >Interactive Game on C Basics</a
-              >
-            </li>
-            <li>
-              <a
-                href="#"
-                class="text-purple-800 hover:underline"
-                onclick="generateCode1()"
-                >Generate Basic C Code</a
-              >
-            </li>
-          </ul>
-        </div>
-
-        <!-- Additional Level Triggers -->
-        <div class="text-center">
-          <button
-            class="bg-purple-800 text-white p-2 rounded hover:bg-purple-700"
-            onclick="startLevel1()"
-          >
-            Start Level 1: C Programming Basics
-          </button>
-        </div>
+        <p class="text-center">
+          The C game, cheat sheet and exercises are not written yet.
+        </p>
       </section>
 
       <!-- Additional Feature Sections -->
@@ -128,9 +96,11 @@
           <p>
             Speak and see your words as text, in browsers that support it.
           </p>
-          <button
-            class="bg-purple-800 text-white p-2 rounded hover:bg-purple-700"
-          >Try speech to text</button>
+          <a
+            href="SpchText.html"
+            class="bg-purple-800 text-white p-2 rounded hover:bg-purple-700 inline-block"
+            >Try speech to text</a
+          >
         </div>
       </section>
     </main>
@@ -144,79 +114,5 @@
       </div>
     </footer>
 
-    <script>
-      const mainFieldSelect = document.getElementById("mainField");
-      const subfieldsContainer = document.getElementById("subfieldsContainer");
-      const subfieldsDiv = document.getElementById("subfields");
-      const backButton = document.getElementById("backButton");
-
-      const subfieldsData = {
-        programming: ["C", "Python", "Java"],
-        databases: ["MySQL", "MongoDB", "PostgreSQL"],
-        dsa: [
-          "Arrays",
-          "Linked Lists",
-          "Trees",
-          "Graphs",
-          "Dynamic Programming",
-          "Sorting Algorithms",
-        ],
-        mathematics: [
-          "Linear Algebra",
-          "Calculus",
-          "Discrete Mathematics",
-          "Graph Theory",
-        ],
-      };
-
-      // Event listener for main field selection
-      mainFieldSelect.addEventListener("change", function () {
-        const selectedField = mainFieldSelect.value;
-
-        // Clear subfields
-        subfieldsDiv.innerHTML = "";
-
-        if (selectedField) {
-          // Show subfields container with animation
-          subfieldsContainer.classList.remove("hidden");
-          subfieldsContainer.style.opacity = 1;
-
-          // Populate subfields based on selected field
-          subfieldsData[selectedField].forEach((subfield) => {
-            const subfieldButton = document.createElement("button");
-            subfieldButton.classList.add(
-              "bg-purple-700",
-              "text-white",
-              "p-2",
-              "rounded-lg",
-              "hover:bg-purple-800",
-              "subfield-button"
-            );
-            subfieldButton.textContent = subfield;
-            subfieldButton.addEventListener("click", function () {
-              if (subfield === "C") {
-                window.location.href = "indexC.html"; // Redirect to indexC.html for C subfield
-              } else {
-                window.location.href = "IndexSQL.html"; // Redirect to index.html for other subfields
-              }
-            });
-            subfieldsDiv.appendChild(subfieldButton);
-          });
-
-          // Show Back button
-          backButton.classList.remove("hidden");
-        }
-      });
-
-      // Back button logic
-      backButton.addEventListener("click", function () {
-        subfieldsContainer.style.opacity = 0; // Smoothly fade out
-        setTimeout(() => {
-          subfieldsContainer.classList.add("hidden"); // Hide subfields
-          backButton.classList.add("hidden"); // Hide back button
-          mainFieldSelect.value = ""; // Reset main field selection
-        }, 500);
-      });
-    </script>
   </body>
 </html>

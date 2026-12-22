@@ -6,7 +6,6 @@
   <title>Python Learning Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css" rel="stylesheet">
   <style>
     body {
       background: linear-gradient(to right, #7F00FF, #E100FF);
@@ -18,16 +17,6 @@
       background: white;
       border-radius: 10px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-    .editor-container {
-      margin-bottom: 20px;
-    }
-    .CodeMirror {
-      height: 400px;
-    }
-    .text-editor-container {
-      margin-top: 20px;
-      display: none; /* Hidden by default */
     }
   </style>
 </head>
@@ -63,20 +52,11 @@
         <ul class="list-disc pl-5">
           <li><a href="GameP.html" class="text-purple-800 hover:underline">Selection sort game</a></li>
           <li><a href="pythoncheatsheet.html" class="text-purple-800 hover:underline">Python Basics (Quick Overview)</a></li>
-          <li><a href="https://pythontutor.com/visualize.html#mode=edit" id="launch-editor" class="text-purple-800 hover:underline">Launch Python Editor</a></li>
+          <li><a href="https://pythontutor.com/visualize.html#mode=edit" class="text-purple-800 hover:underline">Run Python code on Python Tutor</a></li>
           <li><a href="quizP.html" class="text-purple-800 hover:underline">Take Quiz</a></li>
         </ul>
       </div>
 
-      <!-- Text Editor and Buttons -->
-      <div id="editor-container" class="text-editor-container">
-        <h3 class="text-xl font-bold mb-4">Generate Python Code</h3>
-        <textarea id="query-editor" name="query-editor" class="w-full border rounded-lg p-2"></textarea>
-        <div class="flex justify-center gap-4 mt-4">
-          <button id="generate-query" class="bg-purple-800 text-white py-2 px-4 rounded hover:bg-purple-700">Generate Code</button>
-          <button id="launch-editor" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-500">Launch Python Editor</button>
-        </div>
-      </div>
 
       <!-- Additional Module Triggers -->
       <div class="text-center">
@@ -124,25 +104,12 @@
   </footer>
 
   <!-- JavaScript -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/python/python.min.js"></script>
   <script>
-    // Initialize CodeMirror editor
-    var editor = CodeMirror.fromTextArea(document.getElementById('query-editor'), {
-      mode: 'text/x-python',
-      lineNumbers: true,
-      theme: 'default'
-    });
-
     // Function to start Level 1
     function startLevel1() {
       document.getElementById("level1").classList.remove("hidden");
     }
 
-    // Function to show the editor
-    function showEditor() {
-      document.getElementById('editor-container').style.display = 'block';
-    }
   </script>
 </body>
 </html>
