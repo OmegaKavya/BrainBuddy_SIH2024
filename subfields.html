@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Study Companion - Subfields</title>
+    <title>BrainBuddy - Subfields</title>
     <link
       href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
       rel="stylesheet"
@@ -52,13 +52,19 @@
         background: rgba(0, 0, 0, 0.5);
         transform: scale(1.05);
       }
+
+      .clickable-box.planned,
+      .clickable-box.planned:hover {
+        background: rgba(0, 0, 0, 0.45);
+        transform: none;
+      }
     </style>
   </head>
   <body class="font-sans">
     <!-- Navbar -->
     <nav class="p-4 text-white">
       <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-lg font-bold">AI Study Companion</h1>
+        <h1 class="text-lg font-bold">BrainBuddy</h1>
         <a href="fields.html" class="text-white hover:underline"
           >Back to Dashboard</a
         >
@@ -78,7 +84,7 @@
     <!-- Footer -->
     <footer class="p-4 text-white text-center">
       <div class="container mx-auto">
-        <p>&copy; 2024 AI Study Companion. All rights reserved.</p>
+        <p>&copy; 2024 BrainBuddy. All rights reserved.</p>
       </div>
     </footer>
 
@@ -94,6 +100,13 @@
         dsa: ["Arrays", "Stacks", "Queues"],
       };
 
+      // Subfields without an entry here have no study page
+      const pages = {
+        Python: "IndexP.html",
+        MySQL: "IndexSQL.html",
+        Stacks: "IndexS.html",
+      };
+
       // Function to create subfield buttons
       function createSubfieldButtons(field) {
         const subfieldsContainer = document.querySelector("main section");
@@ -101,24 +114,15 @@
 
         if (subfields[field]) {
           subfields[field].forEach((subfield) => {
-            const subfieldButton = document.createElement("a");
-            subfieldButton.className = "clickable-box";
-            // Check if the subfield is 'Stacks' and redirect accordingly
-            if (subfield === "Stacks") {
-              subfieldButton.href = `IndexS.html`;
-            } else if (subfield === "Python") {
-              subfieldButton.href = `IndexP.html`;
-            } else {
-              // Link to IndexSQL.html with the field and subfield as URL parameters
-              subfieldButton.href = `IndexSQL.html?field=${encodeURIComponent(
-                field
-              )}&subfield=${encodeURIComponent(subfield)}`;
-            }
-            subfieldButton.innerHTML = `
+            const page = pages[subfield];
+            const card = document.createElement(page ? "a" : "div");
+            card.className = page ? "clickable-box" : "clickable-box planned";
+            if (page) card.href = page;
+            card.innerHTML = `
             <h2 class="text-2xl font-bold mb-4">${subfield}</h2>
-            <p>Learn more about ${subfield}.</p>
+            <p>${page ? `Learn more about ${subfield}.` : "Not written yet."}</p>
           `;
-            subfieldsContainer.appendChild(subfieldButton);
+            subfieldsContainer.appendChild(card);
           });
         } else {
           subfieldsContainer.innerHTML =

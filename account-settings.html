@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Account Settings - AI Study Companion</title>
+    <title>Account Settings - BrainBuddy</title>
     <link
       href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
       rel="stylesheet"
@@ -13,7 +13,7 @@
     <!-- Navbar -->
     <nav class="bg-gradient-to-r from-purple-600 to-pink-500 p-4 text-white">
       <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-lg font-bold">AI Study Companion</h1>
+        <h1 class="text-lg font-bold">BrainBuddy</h1>
         <div>
           <a href="IndexSQL.html" class="mr-4 hover:underline">Home</a>
           <a href="chat.html" class="mr-4 hover:underline">Chat</a>
@@ -27,14 +27,14 @@
       <div class="bg-white p-6 rounded-lg shadow-lg">
         <h2 class="text-2xl font-bold mb-4">Account Settings</h2>
         <p class="mb-6">
-          Customize your learning preferences, manage notifications, and more.
+          A mock-up of the settings screen. Nothing here is saved.
         </p>
 
         <div class="mb-4">
           <label class="block text-gray-700 mb-2">Username</label>
           <input
             type="text"
-            value="johndoe"
+            value="johndoe" disabled
             class="w-full p-2 border rounded-lg focus:outline-none focus:border-purple-500"
           />
         </div>
@@ -43,7 +43,7 @@
           <label class="block text-gray-700 mb-2">Password</label>
           <input
             type="password"
-            value="password123"
+            placeholder="Not used in this mock-up" disabled
             class="w-full p-2 border rounded-lg focus:outline-none focus:border-purple-500"
           />
         </div>
@@ -52,7 +52,7 @@
           <label class="block text-gray-700 mb-2"
             >Notification Preferences</label
           >
-          <select
+          <select disabled
             class="w-full p-2 border rounded-lg focus:outline-none focus:border-purple-500"
           >
             <option>Email Notifications</option>
@@ -62,7 +62,8 @@
         </div>
 
         <button
-          class="bg-purple-800 text-white w-full py-2 mt-4 rounded hover:bg-purple-700"
+          disabled
+          class="bg-purple-800 text-white w-full py-2 mt-4 rounded hover:bg-purple-700 opacity-60 cursor-not-allowed"
         >
           Save Changes
         </button>
@@ -74,7 +75,7 @@
       class="bg-gradient-to-r from-purple-600 to-pink-500 text-white p-4 mt-10"
     >
       <div class="container mx-auto text-center">
-        <p>&copy; 2024 AI Study Companion. All rights reserved.</p>
+        <p>&copy; 2024 BrainBuddy. All rights reserved.</p>
       </div>
     </footer>
   </body>

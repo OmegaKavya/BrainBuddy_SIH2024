@@ -1,60 +1,51 @@
-# BrainBuddy – Gamified AI Study Companion  
+# BrainBuddy - Study Companion Prototype
 *A project by my team Ignited Minds for Smart India Hackathon 2024*
 
-## 🎯 Overview  
-BrainBuddy is a fun, interactive, AI-powered study companion designed to make learning more engaging and gamified.  
-With BrainBuddy you can:  
-- Embark on study quests and level-up your knowledge  
-- Track progress, review quizzes and earn XP for learning  
-- Access bite-sized modules, cheat sheets and real-time learning tools  
-- Enjoy a clean, self-contained HTML/CSS/JS web experience you can deploy easily  
+## Overview
+BrainBuddy is a front-end prototype of a study companion that mixes short lessons with small games. It is a set of static pages: there is no server, no AI model and no saved progress.
 
-## 🚀 Live Demo  
+## Live Demo
 [https://omegakavya.github.io/BrainBuddy_SIH2024/](https://omegakavya.github.io/BrainBuddy_SIH2024/)
 
 The custom domain this previously used, brainbuddy.aggarwalkavya.me, has
 expired. While its CNAME was in place the default GitHub Pages URL redirected
 to the dead host as well, so the site was unreachable by any address.
 
-## 🛠 Tech Stack & Project Structure  
-- **Frontend**: Plain HTML, CSS and JavaScript (no frameworks) — each page is self-contained and deployable.  
-- **Deployment**: Hosted via GitHub Pages — just place files in the root and you’re live.  
-- **Navigation**: Relative paths used to ensure pages link properly on GitHub Pages (e.g., `window.location.href = 'index.html';`).
+## What works
+- Three games: Tower of Hanoi, selection sort and an SQL snake.
+- Timed five-question quizzes for Python, SQL and stacks.
+- Cheat sheets for Python, SQL and stacks.
+- A fixed, ready-made study plan for C programming.
+- Speech to text through the browser's speech recognition, where the browser supports it.
 
-## ✏️ Features  
-- Gamified UI/UX: Earn points, track your streaks and level up.  
-- Minimalistic and fast: Lightweight static pages for instant load times.  
-- Modular content: Easily extendable with new topics, cheat-sheets and quizzes.  
-- Easy deployment: Upload to GitHub, Netlify or Vercel — zero build step required.
+## What is a mock-up or not built
+- The login and sign-up store a name and password in the browser's local storage. It is not real authentication, so do not use a real password.
+- Profile, progress, settings and the adaptive dashboard show sample data.
+- Peer chat and a study chatbot were planned and never built.
+- Java, JavaScript, PostgreSQL, MongoDB, arrays and queues have no study pages yet.
 
-## ✅ Why It Matters  
-In an era where attention is divided, BrainBuddy transforms studying into a **motivating journey** rather than a chore. By combining gamification with focused content delivery, this tool helps learners stay engaged, build momentum and enjoy the process of mastering topics.
+## Tech Stack
+- Plain HTML, CSS and JavaScript with no build step.
+- Tailwind CSS, Font Awesome, CodeMirror and Chart.js loaded from CDNs, plus a few hotlinked background images, so the pages need an internet connection.
+- Hosted on GitHub Pages from the root of the `main` branch.
 
-## 🔧 Getting Started Locally  
-1. Clone the repo:  
- ```bash
- git clone https://github.com/OmegaKavya/BrainBuddy_SIH2024.git
+## Running Locally
+```bash
+git clone https://github.com/OmegaKavya/BrainBuddy_SIH2024.git
+cd BrainBuddy_SIH2024
+python3 -m http.server 8000
 ```
+Then open http://localhost:8000.
 
-2. Open index.html in your browser to see the starting page.
-3. Navigate through the modules and quizzes.
-4. To make changes: edit the HTML/CSS/JS files, commit and push to your GitHub repo. The live link will update automatically.
+## Possible Next Steps
+- A backend for accounts and saved progress.
+- Points, streaks and a leaderboard.
+- Study pages for the remaining subjects.
 
-## 📂 Deployment (GitHub Pages)
-- Ensure your files (including index.html) are in the root of the repository.
-- Go to: Settings → Pages → Build and deployment → Choose Branch: main, Folder: / (root) → Save.
-- After ~30 seconds your site will be live at <username>.github.io/BrainBuddy_SIH2024/.
-
-## 💡 Future Enhancements
--	Add backend support (e.g., Firebase) for user authentication and personalized progress-
--	Introduce a leaderboard for peer competition
-- Mobile-friendly responsive UI
--	Theme switcher (light/dark mode)
--	More quiz types: code challenges, drag-&-drop, timed rounds
 ---
 <p align="center">
-  🤝 <b>Developed by Team Ignited Minds</b><br>
-  👨‍💻 Team Member: <a href="https://github.com/OmegaKavya">Kavya Aggarwal</a><br>
-  🎓 B.Tech CSE, Gitam University<br>
-  🚀 Smart India Hackathon 2024 Project
+  <b>Developed by Team Ignited Minds</b><br>
+  Team Member: <a href="https://github.com/OmegaKavya">Kavya Aggarwal</a><br>
+  B.Tech CSE, Gitam University<br>
+  Smart India Hackathon 2024 Project
 </p>
