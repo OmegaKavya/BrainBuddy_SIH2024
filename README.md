@@ -26,7 +26,7 @@ to the dead host as well, so the site was unreachable by any address.
 
 ## Tech Stack
 - Plain HTML, CSS and JavaScript with no build step.
-- Tailwind CSS, Font Awesome, CodeMirror and Chart.js loaded from CDNs, plus a few hotlinked background images, so the pages need an internet connection.
+- Tailwind CSS, Font Awesome, CodeMirror and Chart.js loaded from CDNs, so the pages need an internet connection.
 - Hosted on GitHub Pages from the root of the `main` branch.
 
 ## Running Locally
