@@ -103,6 +103,8 @@
       const boxSize = 20;
       const snake = [{ x: 160, y: 160 }]; // Snake starting position
       let direction = "RIGHT";
+      let moved = null; // Direction of the last step taken, null before the first
+      let grow = false; // Keep the tail on the next step
       let score = 0; // Set initial score to zero
       let eatenKeywords = ""; // Store eaten keywords
 
@@ -120,12 +122,14 @@
       let game = null;
       let over = false;
 
+      const opposite = { UP: "DOWN", DOWN: "UP", LEFT: "RIGHT", RIGHT: "LEFT" };
+
+      // Compare with the last step, not the last key: two quick turns within one
+      // step would otherwise send the snake back into itself.
       function steer(key) {
         if (over) return;
-        if (key === "ArrowUp" && direction !== "DOWN") direction = "UP";
-        else if (key === "ArrowDown" && direction !== "UP") direction = "DOWN";
-        else if (key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
-        else if (key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+        const wanted = key.replace("Arrow", "").toUpperCase();
+        if (opposite[wanted] !== moved) direction = wanted;
         if (!game) game = setInterval(gameLoop, 180);
       }
 
@@ -159,7 +163,9 @@
         if (direction === "RIGHT") head.x += boxSize;
 
         snake.unshift(head); // Add new head to the snake
-        snake.pop(); // Remove the tail (move forward)
+        if (!grow) snake.pop(); // Remove the tail (move forward)
+        grow = false;
+        moved = direction;
       }
 
       function drawShape(x, y, keyword) {
@@ -216,7 +222,7 @@
           currentFoodIndex++;
           if (currentFoodIndex < foods.length) {
             currentFood = foods[currentFoodIndex];
-            snake.push({}); // Grow the snake
+            grow = true;
           } else {
             // Only award 10 points when the entire game is complete
             score = 10;
