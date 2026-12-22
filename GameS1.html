@@ -60,13 +60,21 @@
   <style>
       canvas { max-width: 100%; height: auto; }
     </style>
+  <style>
+      #pad button, #again { min-width: 44px; min-height: 44px; margin: 3px; font-size: 18px;
+        background: #6a1b9a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+      #again { padding: 0 16px; }
+      #again[hidden] { display: none; }
+    </style>
   </head>
   <body>
+    <a href="IndexSQL.html" style="position:absolute; top:4px; left:10px; z-index:5; color:#4a126b; text-decoration:underline; font:600 14px Arial, sans-serif">Back to MySQL pages</a>
     <h1>SQL Snake Game</h1>
     <p>
       Eat the SQL keywords in order: <b>SELECT</b> <b>*</b> <b>FROM</b>
       <b>table_name</b>
     </p>
+    <p>Press an arrow key or a button below to start.</p>
     <div id="legend">
       <h3>Legend</h3>
       <p><b>SELECT</b>: Square</p>
@@ -75,7 +83,14 @@
       <p><b>table_name</b>: Diamond</p>
     </div>
     <canvas id="gameCanvas"></canvas>
-    <p id="status"></p>
+    <div id="pad">
+      <button type="button" data-key="ArrowUp" aria-label="Up">&uarr;</button><br />
+      <button type="button" data-key="ArrowLeft" aria-label="Left">&larr;</button>
+      <button type="button" data-key="ArrowDown" aria-label="Down">&darr;</button>
+      <button type="button" data-key="ArrowRight" aria-label="Right">&rarr;</button>
+    </div>
+    <p id="status" role="status"></p>
+    <button type="button" id="again" hidden>Play again</button>
     <p>Score: <span id="score">0</span></p>
     <p>Eaten Keywords: <span id="keywords"></span></p>
     <script>
@@ -101,15 +116,30 @@
       let currentFoodIndex = 0;
       let currentFood = foods[currentFoodIndex];
 
-      // Control snake direction with arrow keys
+      // The snake waits for the first direction, from a key or an on-screen button
+      let game = null;
+      let over = false;
+
+      function steer(key) {
+        if (over) return;
+        if (key === "ArrowUp" && direction !== "DOWN") direction = "UP";
+        else if (key === "ArrowDown" && direction !== "UP") direction = "DOWN";
+        else if (key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+        else if (key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+        if (!game) game = setInterval(gameLoop, 180);
+      }
+
       document.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
-        if (event.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
-        if (event.key === "ArrowLeft" && direction !== "RIGHT")
-          direction = "LEFT";
-        if (event.key === "ArrowRight" && direction !== "LEFT")
-          direction = "RIGHT";
+        if (!event.key.startsWith("Arrow")) return;
+        event.preventDefault();
+        steer(event.key);
       });
+      document.querySelectorAll("#pad button").forEach((button) => {
+        button.addEventListener("click", () => steer(button.dataset.key));
+      });
+      document
+        .getElementById("again")
+        .addEventListener("click", () => window.location.reload());
 
       function drawSnake() {
         snake.forEach((part) => {
@@ -193,10 +223,11 @@
             document.getElementById("score").innerText = score;
             document.getElementById("status").innerText =
               "You win! SQL command complete!";
-            setTimeout(() => {
-              window.location.href = "IndexSQL.html"; // Redirect to index.html after 5 seconds
-            }, 3000);
+            over = true;
             clearInterval(game);
+            setTimeout(() => {
+              window.location.href = "IndexSQL.html";
+            }, 3000);
           }
         }
       }
@@ -214,9 +245,8 @@
         ) {
           clearInterval(game);
           document.getElementById("status").innerText = "Game Over!";
-          setTimeout(() => {
-            window.location.href = "IndexSQL.html"; // Redirect to index.html after 5 seconds
-          }, 3000);
+          over = true;
+          document.getElementById("again").hidden = false;
         }
       }
 
@@ -230,7 +260,8 @@
         gameOver();
       }
 
-      const game = setInterval(gameLoop, 100); // Run the game loop every 100ms
+      drawSnake();
+      drawFood();
     </script>
   </body>
 </html>
