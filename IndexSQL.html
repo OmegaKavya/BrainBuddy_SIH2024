@@ -70,7 +70,7 @@
         <h3 class="text-xl font-bold mb-2">Level 1: MySQL Basics</h3>
         <p class="mb-4">Complete the following tasks to earn 10 points and advance:</p>
         <ul class="list-disc pl-5">
-          <li><a href="#" class="text-purple-800 hover:underline" onclick="playGame1()">Interactive Game on MySQL Basics</a></li>
+          <li><a href="GameS1.html" class="text-purple-800 hover:underline">Interactive Game on MySQL Basics</a></li>
           <li><a href="sqlcheatsheet.html" class="text-purple-800 hover:underline">Learn MySQL Basics (Quick Overview)</a></li>
           <li><a href="#" class="text-purple-800 hover:underline" onclick="showEditor()">Generate Basic MySQL Queries</a></li>
           <li><a href="quizS.html" class="text-purple-800 hover:underline">Take Assessment</a></li> <!-- New item added here -->
@@ -106,7 +106,7 @@
         <h2 class="text-2xl font-bold mb-4">Adaptive Learning</h2>
         <i class="fas fa-brain text-purple-800 text-4xl mb-4"></i>
         <p>Content that adjusts to your strengths and weaknesses as you progress.</p>
-        <a href="adaptive-learning.html" class="text-purple-800 hover:underline">Discover Adaptive Learning</a>
+        <a href="Adaptive-learning.html" class="text-purple-800 hover:underline">Discover Adaptive Learning</a>
       </div>
 
       <div class="bg-gray-100 p-6 rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300">
@@ -155,11 +155,6 @@
       document.getElementById("level1").classList.remove("hidden");
       updateProgressBar(10); // Initial progress update for Level 1
       document.getElementById("points").innerHTML = points;
-    }
-
-    // Function to play MySQL Basics game
-    function playGame1() {
-      window.location.href = 'GameS1.html'; // Redirect to the game page
     }
 
     // Function to generate basic MySQL queries
