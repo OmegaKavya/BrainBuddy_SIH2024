@@ -16,7 +16,6 @@
       body {
         background: linear-gradient(to right, #7f00ff, #e100ff);
         font-family: Arial, sans-serif;
-        overflow: hidden;
       }
       .quiz-container {
         max-width: 600px;
@@ -51,6 +50,11 @@
       .no-switch {
         display: none;
       }
+    </style>
+  <style>
+      .timer { position: static; width: fit-content; margin: 0 0 0.5rem auto; }
+      .quiz-container { margin: 24px 12px; }
+      @media (min-width: 640px) { .quiz-container { margin: 50px auto; } }
     </style>
   </head>
   <body>

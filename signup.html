@@ -118,13 +118,23 @@
         html, body { max-width: 100%; overflow-x: hidden; }
         img { max-width: 100%; height: auto; }
     </style>
-</head>
+<style>
+      body { height: auto; min-height: 100vh; padding: 16px; }
+      .container, .left-section, .right-section { background-color: rgba(255, 255, 255, 0.78); }
+      button { background-color: #2b66a3; }
+      button:hover { background-color: #22517f; }
+      @media (max-width: 800px) {
+        .container { flex-direction: column; max-width: 100%; }
+        .left-section, .right-section { padding: 24px 18px; }
+      }
+    </style>
+  </head>
 <body>
     <div class="container">
         <div class="left-section">
-          <center><img src="https://static.vecteezy.com/system/resources/thumbnails/035/712/008/small/3d-simple-user-icon-png.png" style="width:200px; height:200px;"></center>
+          <center><img src="IMLogo.jpeg" alt="BrainBuddy" class="brand-mark"></center>
             <p>
-              <center><b><i>"Education by integrating gamification, turning lessons into engaging and interactive experiences for learners of all ages..."</center></b></i>
+              <center><b><i>Study with small games, quizzes and cheat sheets.</center></b></i>
             </p>
         </div>
 

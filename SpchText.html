@@ -19,7 +19,13 @@
             align-items: center;
         }
     </style>
-</head>
+<style>
+      /* darker stops keep white text readable across the whole bar */
+      .from-purple-600.to-pink-500 { background-image: linear-gradient(to right, #6b21a8, #be185d); color: #fff; }
+      nav.from-purple-600 h1 { color: #fff; }
+      nav > div { flex-wrap: wrap; gap: 0.5rem; }
+    </style>
+  </head>
 <body class="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-sans">
     <div id="app" class="container mx-auto px-4">
         <h1 class="text-4xl font-bold mb-6">Speech-to-Text with Microphone Permission</h1>
