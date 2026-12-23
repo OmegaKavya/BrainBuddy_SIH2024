@@ -19,7 +19,7 @@ to the dead host as well, so the site was unreachable by any address.
 - Speech to text through the browser's speech recognition, where the browser supports it.
 
 ## What is a mock-up or not built
-- The login and sign-up store a name and password in the browser's local storage. It is not real authentication, so do not use a real password.
+- The login and sign-up keep a name in the browser's local storage. There is no password and no real authentication.
 - Profile, progress, settings and the adaptive dashboard show sample data.
 - Peer chat and a study chatbot were planned and never built.
 - Java, JavaScript, PostgreSQL, MongoDB, arrays and queues have no study pages yet.

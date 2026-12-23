@@ -199,8 +199,6 @@
                 <label for="username">Username:</label>
                 <input type="text" id="username" name="username" placeholder="Username" required>
                 
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="Password" required>
                 
                 <button type="submit">Login</button>
                 <p class="signup-link"><a href="signup.html">Don't have an account? Sign up</a></p>
@@ -208,7 +206,7 @@
                     <a href="fields.html" class="guest-link">Skip the login and explore the demo</a>
                 </p>
                 <p id="error" class="login-error" role="alert" hidden>No match. Sign up first in this browser, or skip the login.</p>
-                <p class="demo-note">Demo login: the account is kept only in this browser. Do not use a real password.</p>
+                <p class="demo-note">Demo login: only the name is kept, in this browser. No password is asked for or stored.</p>
             </form>
 
             <div class="info-box">
@@ -235,18 +233,19 @@
     </div>
 
     <script>
+        // No password is kept, so drop one saved by an earlier version of the demo
+        localStorage.removeItem('password');
+
         document.getElementById('loginForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
             const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
 
-            // Retrieve stored credentials from localStorage
+            // The demo account is a name only
             const storedUsername = localStorage.getItem('username');
-            const storedPassword = localStorage.getItem('password');
 
-            // Check if the credentials match
-            if (username === storedUsername && password === storedPassword) {
+            // Check if the name matches
+            if (username === storedUsername) {
                 // Redirect to the fields page (fields.html)
                 window.location.href = 'fields.html';
             } else {
