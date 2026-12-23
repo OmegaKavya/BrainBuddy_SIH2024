@@ -90,6 +90,8 @@
             // Start recognition and prompt for microphone access
             try {
                 navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+                    // Only the permission was needed: recognition opens its own capture
+                    stream.getTracks().forEach(track => track.stop());
                     recognition.start();
                 }).catch(function(err) {
                     alert('Microphone access denied: ' + err.message);

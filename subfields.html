@@ -116,7 +116,7 @@
         const subfieldsContainer = document.querySelector("main section");
         subfieldsContainer.innerHTML = ""; // Clear existing content
 
-        if (subfields[field]) {
+        if (Object.hasOwn(subfields, field)) {
           subfields[field].forEach((subfield) => {
             const page = pages[subfield];
             const card = document.createElement(page ? "a" : "div");
