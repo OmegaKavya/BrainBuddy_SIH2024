@@ -59,8 +59,8 @@
         <form id="quizForm">
             <!-- Question 1 -->
             <div class="question">
-                <label for="q1">1. What does the push operation do in a stack?</label>
-                <div class="answer">
+                <label id="q1-text">1. What does the push operation do in a stack?</label>
+                <div class="answer" role="radiogroup" aria-labelledby="q1-text">
                     <input type="radio" id="q1a" name="q1" value="Adds an element to the top of the stack"> 
                     <label for="q1a">Adds an element to the top of the stack</label><br>
                     <input type="radio" id="q1b" name="q1" value="Removes an element from the top of the stack"> 
@@ -70,8 +70,8 @@
 
             <!-- Question 2 -->
             <div class="question">
-                <label for="q2">2. What is the result of a pop operation on an empty stack?</label>
-                <div class="answer">
+                <label id="q2-text">2. What is the result of a pop operation on an empty stack?</label>
+                <div class="answer" role="radiogroup" aria-labelledby="q2-text">
                     <input type="radio" id="q2b" name="q2" value="The bottom element is removed"> 
                     <label for="q2b">The bottom element is removed</label><br>
                     <input type="radio" id="q2a" name="q2" value="Error or null"> 
@@ -81,8 +81,8 @@
 
             <!-- Question 3 -->
             <div class="question">
-                <label for="q3">3. How do you view the top element of the stack without removing it?</label>
-                <div class="answer">
+                <label id="q3-text">3. How do you view the top element of the stack without removing it?</label>
+                <div class="answer" role="radiogroup" aria-labelledby="q3-text">
                     <input type="radio" id="q3b" name="q3" value="Use the `pop` operation"> 
                     <label for="q3b">Use the pop operation</label><br>
                     <input type="radio" id="q3a" name="q3" value="Use the `peek` operation"> 
@@ -92,8 +92,8 @@
 
             <!-- Question 4 -->
             <div class="question">
-                <label for="q4">4. Which operation removes the top element from a stack?</label>
-                <div class="answer">
+                <label id="q4-text">4. Which operation removes the top element from a stack?</label>
+                <div class="answer" role="radiogroup" aria-labelledby="q4-text">
                     <input type="radio" id="q4a" name="q4" value="Pop"> 
                     <label for="q4a">Pop</label><br>
                     <input type="radio" id="q4b" name="q4" value="Push"> 
@@ -103,8 +103,8 @@
 
             <!-- Question 5 -->
             <div class="question">
-                <label for="q5">5. How do you check if a stack is empty?</label>
-                <div class="answer">
+                <label id="q5-text">5. How do you check if a stack is empty?</label>
+                <div class="answer" role="radiogroup" aria-labelledby="q5-text">
                     <input type="radio" id="q5b" name="q5" value="Use the `size` operation"> 
                     <label for="q5b">Use the size operation</label><br>
                     <input type="radio" id="q5a" name="q5" value="Use the `isEmpty` operation"> 

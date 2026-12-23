@@ -93,7 +93,7 @@
         <div class="peg" id="peg3"></div>
     </div>
     
-    <p id="message" class="text-xl"></p>
+    <p id="message" class="text-xl" role="status"></p>
     <button id="resetButton" class="bg-purple-800 hover:bg-purple-700">Reset Game</button>
     <button id="solveButton" class="bg-purple-800 hover:bg-purple-700">Solve</button>
 
@@ -124,6 +124,8 @@
         function renderPegs() {
             pegElements.forEach((pegElement, pegIndex) => {
                 pegElement.innerHTML = ''; // Clear the peg
+                const disks = pegs[pegIndex].join(', ') || 'empty';
+                pegElement.setAttribute('aria-label', `Peg ${pegIndex + 1}: ${disks}`);
                 pegs[pegIndex].forEach((diskSize, diskIndex) => {
                     const diskElement = document.createElement("div");
                     diskElement.className = `disk disk${diskSize}`;
@@ -202,7 +204,14 @@
 
         // Attach click handlers for manual play
         pegElements.forEach((pegElement, index) => {
+            pegElement.tabIndex = 0;
+            pegElement.setAttribute("role", "button");
             pegElement.addEventListener("click", () => handlePegClick(index));
+            pegElement.addEventListener("keydown", (event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                handlePegClick(index);
+            });
         });
 
         // Clear all timeouts

@@ -65,8 +65,8 @@
       <form id="quizForm">
         <!-- Question 1 -->
         <div class="question">
-          <label for="q1">1. What does SQL stand for?</label>
-          <div class="answer">
+          <label id="q1-text">1. What does SQL stand for?</label>
+          <div class="answer" role="radiogroup" aria-labelledby="q1-text">
             <input
               type="radio"
               id="q1b"
@@ -86,11 +86,11 @@
 
         <!-- Question 2 -->
         <div class="question">
-          <label for="q2"
+          <label id="q2-text"
             >2. Which SQL keyword is used to retrieve data from a
             database?</label
           >
-          <div class="answer">
+          <div class="answer" role="radiogroup" aria-labelledby="q2-text">
             <input type="radio" id="q2a" name="q2" value="SELECT" />
             <label for="q2a">SELECT</label><br />
             <input type="radio" id="q2b" name="q2" value="INSERT" />
@@ -100,8 +100,8 @@
 
         <!-- Question 3 -->
         <div class="question">
-          <label for="q3">3. How do you delete a table from a database?</label>
-          <div class="answer">
+          <label id="q3-text">3. How do you delete a table from a database?</label>
+          <div class="answer" role="radiogroup" aria-labelledby="q3-text">
             <input type="radio" id="q3a" name="q3" value="DROP TABLE" />
             <label for="q3a">DROP TABLE</label><br />
             <input type="radio" id="q3b" name="q3" value="DELETE" />
@@ -111,11 +111,11 @@
 
         <!-- Question 4 -->
         <div class="question">
-          <label for="q4"
+          <label id="q4-text"
             >4. Which SQL statement is used to insert a new record in a
             database?</label
           >
-          <div class="answer">
+          <div class="answer" role="radiogroup" aria-labelledby="q4-text">
             <input type="radio" id="q4b" name="q4" value="ADD NEW" />
             <label for="q4b">ADD NEW</label><br />
             <input type="radio" id="q4a" name="q4" value="INSERT INTO" />
@@ -125,10 +125,10 @@
 
         <!-- Question 5 -->
         <div class="question">
-          <label for="q5"
+          <label id="q5-text"
             >5. How do you select all columns from a table named "Users"?</label
           >
-          <div class="answer">
+          <div class="answer" role="radiogroup" aria-labelledby="q5-text">
             <input
               type="radio"
               id="q5a"
