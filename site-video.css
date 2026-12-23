@@ -1,0 +1,105 @@
+/* The poster on the first page, and the dialog its video plays in. */
+
+.site-video { margin-top: 24px; }
+
+.site-video-open {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 0;
+    background: none;
+    color: #222;
+    text-align: left;
+}
+.site-video-open:hover { background: none; }
+
+/* The ratio holds the space while the poster loads. */
+.site-video-poster {
+    position: relative;
+    flex: none;
+    width: clamp(136px, 40%, 200px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #4a126b;
+}
+.site-video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.site-video-poster svg {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 50%;
+    color: #fff;
+    background: #1F51FF;
+}
+
+.site-video-open b { display: block; font-size: 16px; }
+.site-video-length { display: block; margin-top: 4px; font-size: 14px; color: #333; }
+.site-video-open:hover b { text-decoration: underline; }
+.site-video-open:focus-visible { outline: 2px solid #1a3fd1; outline-offset: 4px; }
+
+html:has(.site-video-dialog[open]) { overflow: hidden; }
+
+.site-video-dialog {
+    --screen: 100vh;
+    /* Close button above the video, and the same space below it. */
+    --around: 128px;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    background: rgba(20, 8, 42, 0.95);
+    color: #fff;
+}
+@supports (height: 100dvh) {
+    .site-video-dialog { --screen: 100dvh; }
+}
+.site-video-dialog[open] { display: grid; place-items: center; }
+.site-video-dialog::backdrop { background: none; }
+
+.site-video-stage {
+    position: relative;
+    width: min(100%, 1280px, calc((var(--screen) - var(--around)) * 16 / 9));
+}
+.site-video-stage[data-cut="phone"] {
+    width: min(100%, calc((var(--screen) - var(--around)) * 9 / 16));
+}
+.site-video-stage video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: #000;
+}
+.site-video-stage[data-cut="phone"] video { aspect-ratio: 9 / 16; }
+
+.site-video-stage video:focus-visible,
+.site-video-close:focus-visible { outline: 2px solid #9db4ff; outline-offset: 2px; }
+
+.site-video-close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    min-height: 44px;
+    padding: 0 14px;
+    background: none;
+}
+.site-video-close:hover { background: none; text-decoration: underline; }
+
+.site-video-failed {
+    position: absolute;
+    inset: auto 16px calc(50% - 1.5em);
+    width: fit-content;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #14082a;
+    text-align: center;
+}
